@@ -166,34 +166,34 @@ const App: React.FC = () => {
           <div className="bg-white/5 p-10 rounded-[3rem] border border-white/10 mb-12">
             <h3 className="text-xl font-black italic uppercase tracking-tighter mb-6 flex items-center gap-3">
               <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-              Vercel Deployment Guide
+              Final Vercel Steps
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-4">
                 <div className="flex gap-4">
                   <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-black text-xs shrink-0">1</div>
-                  <p className="text-sm text-gray-400">Push your code to <b>GitHub</b> and connect the repo to Vercel.</p>
+                  <p className="text-sm text-gray-400">In Vercel <b>Settings > Environment Variables</b>, add <code>API_KEY</code>.</p>
                 </div>
                 <div className="flex gap-4">
                   <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-black text-xs shrink-0">2</div>
-                  <p className="text-sm text-gray-400">In Vercel <b>Settings &gt; Environment Variables</b>, add <code>API_KEY</code> with your Gemini key.</p>
+                  <p className="text-sm text-gray-400">Ensure <b>Framework Preset</b> is set to <b>Vite</b>.</p>
                 </div>
               </div>
               <div className="space-y-4">
                 <div className="flex gap-4">
                   <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-black text-xs shrink-0">3</div>
-                  <p className="text-sm text-gray-400">Set <b>Build Command</b> to: <br/><code className="bg-black/40 px-2 py-1 rounded text-[10px] text-blue-400 mt-1 block">sed -i "s|process.env.API_KEY|\"$API_KEY\"|g" services/geminiService.ts</code></p>
+                  <p className="text-sm text-gray-400"><b>Redeploy</b> your project to apply the API key and clean build settings.</p>
                 </div>
                 <div className="flex gap-4">
                   <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-black text-xs shrink-0">4</div>
-                  <p className="text-sm text-gray-400">Set <b>Output Directory</b> to <code>.</code> (root) and Deploy.</p>
+                  <p className="text-sm text-gray-400">Paste the <b>Overlay Link</b> into OBS as a Browser Source (1920x1080).</p>
                 </div>
               </div>
             </div>
           </div>
           
           <div className="text-center opacity-30 text-[10px] font-black uppercase tracking-[0.5em]">
-            Darts Sync v3.0 &copy; 2024 Broadcaster Toolkit
+            Darts Sync v3.1 &copy; 2024 Broadcaster Toolkit
           </div>
         </div>
       </div>
@@ -254,7 +254,6 @@ const App: React.FC = () => {
                        <p className="text-xs font-black uppercase tracking-widest">No Throws Logged</p>
                      </div>
                    )}
-                   {/* History mapping logic */}
                    {state.history[0].map((s, i) => ({ s, p: 0, i })).concat(state.history[1].map((s, i) => ({ s, p: 1, i })))
                     .sort((a, b) => b.i - a.i || b.p - a.p)
                     .slice(0, 8).map((item, idx) => (
